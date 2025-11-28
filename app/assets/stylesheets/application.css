@@ -62,7 +62,7 @@ body::before {
 
 .app-tagline {
   font-size: 1rem;
-  color: #3b82f6;
+  color: #1e3a8a;
   font-weight: 400;
 }
 
@@ -70,7 +70,8 @@ body::before {
 .detail-header {
   background: #d6e0f0;
   color: #1e3a8a;
-  padding: 1.5rem 1.5rem 1rem;
+  padding: 2rem 1.5rem 1rem;
+  margin-top: 1rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
