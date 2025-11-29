@@ -22,6 +22,27 @@
         ],
         "branches": {}
       },
+      "/Users/rahimitra/Downloads/studytransit/app/controllers/focus_sessions_controller.rb": {
+        "lines": [
+          1,
+          1,
+          6,
+          null,
+          null,
+          null,
+          null
+        ],
+        "branches": {}
+      },
+      "/Users/rahimitra/Downloads/studytransit/app/controllers/application_controller.rb": {
+        "lines": [
+          1,
+          null,
+          1,
+          null
+        ],
+        "branches": {}
+      },
       "/Users/rahimitra/Downloads/studytransit/app/models/library.rb": {
         "lines": [
           1,
@@ -57,7 +78,7 @@
           1,
           1,
           null,
-          76,
+          137,
           1,
           null,
           null,
@@ -70,10 +91,10 @@
           null,
           null,
           1,
-          28,
-          28,
+          38,
+          38,
           null,
-          28,
+          38,
           null,
           null,
           null,
@@ -138,7 +159,7 @@
           1,
           null,
           1,
-          35,
+          88,
           null,
           null,
           1,
@@ -150,12 +171,12 @@
         ],
         "branches": {
           "[:\"&.\", 0, 23, 11, 23, 51]": {
-            "[:then, 1, 23, 11, 23, 51]": 19,
+            "[:then, 1, 23, 11, 23, 51]": 29,
             "[:else, 2, 23, 11, 23, 51]": 0
           },
           "[:unless, 3, 23, 4, 23, 80]": {
             "[:else, 4, 23, 4, 23, 80]": 9,
-            "[:then, 5, 23, 4, 23, 51]": 19
+            "[:then, 5, 23, 4, 23, 51]": 29
           },
           "[:if, 6, 47, 4, 47, 42]": {
             "[:then, 7, 47, 4, 47, 14]": 9,
@@ -178,7 +199,7 @@
             "[:else, 20, 82, 4, 82, 93]": 2
           },
           "[:if, 21, 88, 4, 88, 56]": {
-            "[:then, 22, 88, 4, 88, 35]": 35,
+            "[:then, 22, 88, 4, 88, 35]": 88,
             "[:else, 23, 88, 4, 88, 56]": 0
           },
           "[:if, 24, 92, 4, 94, 7]": {
@@ -271,15 +292,6 @@
             "[:else, 5, 45, 8, 46, 84]": 1
           }
         }
-      },
-      "/Users/rahimitra/Downloads/studytransit/app/controllers/application_controller.rb": {
-        "lines": [
-          1,
-          null,
-          1,
-          null
-        ],
-        "branches": {}
       },
       "/Users/rahimitra/Downloads/studytransit/app/controllers/spaces_controller.rb": {
         "lines": [
@@ -378,25 +390,25 @@
       "/Users/rahimitra/Downloads/studytransit/app/controllers/ratings_controller.rb": {
         "lines": [
           1,
-          13,
+          23,
           null,
           1,
-          12,
-          10,
-          9,
+          22,
+          20,
+          19,
           null,
           null,
-          9,
-          9,
+          19,
+          19,
           null,
           null,
           null,
           null,
           null,
-          9,
+          19,
           null,
-          1,
-          1,
+          4,
+          4,
           null,
           null,
           null,
@@ -409,9 +421,9 @@
           null,
           null,
           null,
-          8,
-          8,
-          6,
+          15,
+          15,
+          13,
           null,
           null,
           null,
@@ -433,64 +445,52 @@
           null,
           1,
           null,
-          5,
+          9,
           null,
           null,
           null,
-          5,
-          5,
+          8,
+          8,
           null,
-          5,
+          8,
           null,
-          5,
+          7,
           null,
-          5,
-          null,
-          null,
-          null,
-          null,
+          7,
           null,
           null,
           null,
           null,
-          5,
+          null,
+          null,
+          null,
+          null,
+          8,
           null,
           null
         ],
         "branches": {
           "[:if, 0, 19, 6, 30, 9]": {
-            "[:then, 1, 20, 8, 27, 22]": 1,
+            "[:then, 1, 20, 8, 27, 22]": 4,
             "[:else, 2, 29, 8, 29, 118]": 0
           },
           "[:if, 3, 34, 6, 45, 9]": {
-            "[:then, 4, 35, 8, 42, 27]": 6,
+            "[:then, 4, 35, 8, 42, 27]": 13,
             "[:else, 5, 44, 8, 44, 109]": 2
           },
           "[:if, 6, 17, 4, 46, 7]": {
-            "[:then, 7, 19, 6, 30, 9]": 1,
-            "[:else, 8, 33, 6, 45, 9]": 8
+            "[:then, 7, 19, 6, 30, 9]": 4,
+            "[:else, 8, 33, 6, 45, 9]": 15
           },
           "[:if, 9, 57, 4, 57, 57]": {
-            "[:then, 10, 57, 4, 57, 34]": 0,
-            "[:else, 11, 57, 4, 57, 57]": 5
+            "[:then, 10, 57, 4, 57, 34]": 1,
+            "[:else, 11, 57, 4, 57, 57]": 8
           },
           "[:unless, 12, 64, 4, 75, 7]": {
-            "[:else, 13, 64, 4, 75, 7]": 0,
-            "[:then, 14, 66, 6, 74, 7]": 5
+            "[:else, 13, 64, 4, 75, 7]": 1,
+            "[:then, 14, 66, 6, 74, 7]": 7
           }
         }
-      },
-      "/Users/rahimitra/Downloads/studytransit/app/controllers/focus_sessions_controller.rb": {
-        "lines": [
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        "branches": {}
       },
       "/Users/rahimitra/Downloads/studytransit/app/jobs/application_job.rb": {
         "lines": [
@@ -514,7 +514,7 @@
         "branches": {}
       }
     },
-    "timestamp": 1762993829
+    "timestamp": 1764447607
   },
   "Cucumber": {
     "coverage": {
@@ -544,7 +544,7 @@
           1,
           1,
           null,
-          46,
+          79,
           1,
           null,
           null,
@@ -557,10 +557,10 @@
           null,
           null,
           1,
-          45,
-          45,
+          58,
+          58,
           null,
-          45,
+          58,
           null,
           null,
           null,
@@ -595,11 +595,11 @@
           null,
           null,
           1,
-          45,
-          45,
+          51,
+          51,
           null,
           null,
-          45,
+          51,
           null,
           null,
           3,
@@ -618,31 +618,31 @@
           null,
           null,
           1,
-          45,
-          45,
+          51,
+          51,
           null,
           null,
           1,
           null,
           1,
-          42,
+          75,
           null,
           null,
           1,
-          4,
-          4,
+          5,
+          5,
           null,
           null,
           null
         ],
         "branches": {
           "[:\"&.\", 0, 23, 11, 23, 51]": {
-            "[:then, 1, 23, 11, 23, 51]": 42,
+            "[:then, 1, 23, 11, 23, 51]": 55,
             "[:else, 2, 23, 11, 23, 51]": 0
           },
           "[:unless, 3, 23, 4, 23, 80]": {
             "[:else, 4, 23, 4, 23, 80]": 3,
-            "[:then, 5, 23, 4, 23, 51]": 42
+            "[:then, 5, 23, 4, 23, 51]": 55
           },
           "[:if, 6, 47, 4, 47, 42]": {
             "[:then, 7, 47, 4, 47, 14]": 6,
@@ -654,22 +654,22 @@
           },
           "[:unless, 12, 62, 4, 62, 50]": {
             "[:else, 13, 62, 4, 62, 50]": 3,
-            "[:then, 14, 62, 4, 62, 16]": 42
+            "[:then, 14, 62, 4, 62, 16]": 48
           },
           "[:\"&.\", 15, 73, 4, 73, 54]": {
             "[:then, 16, 73, 4, 73, 54]": 0,
             "[:else, 17, 73, 4, 73, 54]": 3
           },
           "[:\"&.\", 18, 82, 4, 82, 93]": {
-            "[:then, 19, 82, 4, 82, 93]": 42,
+            "[:then, 19, 82, 4, 82, 93]": 48,
             "[:else, 20, 82, 4, 82, 93]": 3
           },
           "[:if, 21, 88, 4, 88, 56]": {
-            "[:then, 22, 88, 4, 88, 35]": 42,
+            "[:then, 22, 88, 4, 88, 35]": 75,
             "[:else, 23, 88, 4, 88, 56]": 0
           },
           "[:if, 24, 92, 4, 94, 7]": {
-            "[:then, 25, 93, 6, 93, 37]": 4,
+            "[:then, 25, 93, 6, 93, 37]": 5,
             "[:else, 26, 92, 4, 94, 7]": 0
           }
         }
@@ -695,7 +695,7 @@
           null,
           null,
           1,
-          18,
+          21,
           null,
           null,
           null,
@@ -748,7 +748,7 @@
           1,
           null,
           1,
-          18,
+          21,
           null,
           null,
           null,
@@ -894,99 +894,120 @@
       },
       "/Users/rahimitra/Downloads/studytransit/app/controllers/focus_sessions_controller.rb": {
         "lines": [
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0
+          1,
+          1,
+          17,
+          null,
+          null,
+          null,
+          null
         ],
         "branches": {}
       },
       "/Users/rahimitra/Downloads/studytransit/app/controllers/ratings_controller.rb": {
         "lines": [
-          0,
-          0,
+          1,
+          3,
+          null,
+          1,
+          2,
+          2,
+          2,
+          null,
+          null,
+          2,
+          2,
+          null,
+          null,
+          null,
+          null,
+          null,
+          2,
           null,
           0,
           0,
-          0,
-          0,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
           null,
           null,
           0,
-          0,
-          0,
-          0,
-          0,
-          0,
           null,
-          0,
           null,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
           null,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
+          2,
+          2,
+          2,
           null,
-          0,
           null,
-          0,
+          null,
+          null,
+          null,
+          null,
+          null,
           null,
           0,
           null,
           null,
           null,
           0,
-          0,
           null,
           0,
           null,
-          0,
           null,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
+          1,
           null,
-          0,
-          0,
-          0
+          1,
+          null,
+          2,
+          null,
+          null,
+          null,
+          2,
+          2,
+          null,
+          2,
+          null,
+          2,
+          null,
+          2,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          2,
+          null,
+          null
         ],
-        "branches": {}
+        "branches": {
+          "[:if, 0, 19, 6, 30, 9]": {
+            "[:then, 1, 20, 8, 27, 22]": 0,
+            "[:else, 2, 29, 8, 29, 118]": 0
+          },
+          "[:if, 3, 34, 6, 45, 9]": {
+            "[:then, 4, 35, 8, 42, 27]": 2,
+            "[:else, 5, 44, 8, 44, 109]": 0
+          },
+          "[:if, 6, 17, 4, 46, 7]": {
+            "[:then, 7, 19, 6, 30, 9]": 0,
+            "[:else, 8, 33, 6, 45, 9]": 2
+          },
+          "[:if, 9, 57, 4, 57, 57]": {
+            "[:then, 10, 57, 4, 57, 34]": 0,
+            "[:else, 11, 57, 4, 57, 57]": 2
+          },
+          "[:unless, 12, 64, 4, 75, 7]": {
+            "[:else, 13, 64, 4, 75, 7]": 0,
+            "[:then, 14, 66, 6, 74, 7]": 2
+          }
+        }
       },
       "/Users/rahimitra/Downloads/studytransit/app/jobs/application_job.rb": {
         "lines": [
@@ -1010,6 +1031,6 @@
         "branches": {}
       }
     },
-    "timestamp": 1762993875
+    "timestamp": 1764447625
   }
 }
