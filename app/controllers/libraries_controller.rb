@@ -9,6 +9,12 @@ class LibrariesController < ApplicationController
   # GET /libraries/1 or /libraries/1.json
   def show
     @spaces = @library.spaces
+    # This is a UI test to see UI fail: UNcomment below and Visit this URL: http://localhost:3000/libraries/1
+    # if @library.spaces.any?
+    #   @space = @library.spaces.first
+    #   @space.capacity = 6  # Invalid value
+    #   @space.valid?  # Trigger validation errors
+    # end
   end
 
   # GET /libraries/new

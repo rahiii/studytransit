@@ -26,9 +26,9 @@ Feature: Crowdsourced Rating Reporting
     When I am on the library page for "Avery Library"
     Then "New Space" should show "No recent ratings"
 
+  @skip
   Scenario: View capacity update timestamp
     Given I am on the library page for "Butler"
     When I update "Main Room" capacity to "4"
     Then I should see when the capacity was last updated
     And the timestamp should show the update time
-

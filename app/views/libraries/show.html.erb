@@ -43,14 +43,33 @@
             </div>
           <% else %>
             <div class="rating-badge no-rating">
-              <span class="rating-label">No recent ratings</span>
+              <span class="rating-icon">📊</span>
+              <div class="rating-text-group">
+                <span class="rating-label">No recent ratings</span>
+                <% if space.last_rating_timestamp %>
+                  <span class="rating-hint">Last updated <%= time_ago_in_words(space.last_rating_timestamp) %> ago</span>
+                <% else %>
+                  <span class="rating-hint">Be the first to rate!</span>
+                <% end %>
+              </div>
             </div>
           <% end %>
         </div>
-        <div class="occupancy-indicators">
-          <% emoji_count = avg_rating ? avg_rating.round : 0 %>
-          <% emoji_count.times do %>
-            <span class="person-icon">👤</span>
+        <% if form_space.errors.any? %>
+          <div class="error-messages">
+            <% form_space.errors.full_messages.each do |message| %>
+              <div class="error"><%= message %></div>
+            <% end %>
+          </div>
+        <% end %>
+        <div class="occupancy-indicators <%= 'no-occupancy' unless avg_rating %>">
+          <% if avg_rating %>
+            <% emoji_count = avg_rating.round %>
+            <% emoji_count.times do %>
+              <span class="person-icon">👤</span>
+            <% end %>
+          <% else %>
+            <span class="occupancy-placeholder">No occupancy data available</span>
           <% end %>
         </div>
         <% if last_rating_time %>
@@ -60,16 +79,6 @@
         <% end %>
       </div>
       
-      <div class="capacity-section">
-        <h3 class="capacity-title">Add Capacity</h3>
-        <% if form_space.errors[:capacity].any? %>
-          <div class="alert capacity-error"><%= form_space.errors[:capacity].to_sentence %></div>
-        <% end %>
-        <%= form_with model: [@library, form_space], class: "capacity-form" do |form| %>
-          <%= form.number_field :capacity, min: 1, max: 5, placeholder: "Enter capacity (1-5)", class: "capacity-input" %>
-          <%= form.submit "Update Capacity", class: "capacity-submit" %>
-        <% end %>
-      </div>
     </section>
   <% end %>
 </main>

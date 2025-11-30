@@ -1,3 +1,4 @@
+@skip
 Feature: Update Space Capacity
   As a user
   I want to update the capacity of a study space

@@ -4,7 +4,9 @@ Given(/^I am on the (.+) library page$/) do |library_name|
 end
 
 When(/^I fill in "([^"]*)" for the first space capacity$/) do |value|
-  fill_in "space_capacity", with: value, match: :first
+  within("form.capacity-form", match: :first) do
+    fill_in "space[capacity]", with: value
+  end
 end
 
 When(/^I fill in "([^"]*)" for "([^"]*)" capacity$/) do |value, space_name|
@@ -13,7 +15,7 @@ When(/^I fill in "([^"]*)" for "([^"]*)" capacity$/) do |value, space_name|
   matching_section = sections.find { |section| section.has_content?(space_name) }
   expect(matching_section).not_to be_nil, "Could not find section with space name: #{space_name}"
   within(matching_section) do
-    fill_in "space_capacity", with: value
+    fill_in "space[capacity]", with: value
   end
 end
 
@@ -79,7 +81,7 @@ When(/^I update "([^"]*)" capacity to "([^"]*)"$/) do |space_name, capacity|
   matching_section = sections.find { |section| section.has_content?(space_name) }
   expect(matching_section).not_to be_nil, "Could not find section with space name: #{space_name}"
   within(matching_section) do
-    fill_in "space_capacity", with: capacity
+    fill_in "space[capacity]", with: capacity
     click_button "Update Capacity"
   end
 end
