@@ -130,7 +130,7 @@ export default class extends Controller {
   resetTimer() {
     this.clearTimer()
     this.timerState = "idle"
-    this.lockButtonTarget.textContent = "LOCK IN!"
+    this.lockButtonTarget.textContent = "Turn On Focus Mode"
     this.lockButtonTarget.classList.remove("is-active")
     this.lockButtonTarget.disabled = false
     this.durationInputTarget.disabled = false

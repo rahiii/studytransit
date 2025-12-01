@@ -7,7 +7,7 @@ end
 Then(/^I should see an option to rate my session$/) do
   # After a session completes, there should be a way to rate
   # This could be a button or the survey modal
-  expect(page).to have_button("How full is the room?", wait: 5)
+  expect(page).to have_button("Rate a Room's Capacity", wait: 5)
 end
 
 Given(/^I have completed a study session in "([^"]*)" with rating "([^"]*)"$/) do |space_name, rating_value|
@@ -197,7 +197,9 @@ end
 
 Then(/^I should not see a prompt to rate my session$/) do
   # After cancelling, there shouldn't be a rating prompt
-  expect(page).not_to have_content(/rate|rating/i, wait: 2)
+  # Use word boundaries to avoid matching "RATE" in "RATE A ROOM'S CAPACITY"
+  # Look for phrases like "rate your", "rate the", "rating", etc. but not "RATE A ROOM"
+  expect(page).not_to have_content(/\b(rate your|rate the|rating|rate my)\b/i, wait: 2)
 end
 
 Then(/^no rating should be created$/) do

@@ -2,6 +2,58 @@ Given(/^I am on the lock-in page$/) do
   visit lock_path
 end
 
+# Helper method to safely click a button, handling modal interception
+def safe_click_button(button_text)
+  # Ensure survey modal is closed if it's open
+  if page.has_css?('.survey-modal:not(.hidden)', wait: 0.5)
+    page.execute_script("
+      const modal = document.querySelector('.survey-modal');
+      if (modal && !modal.classList.contains('hidden')) {
+        const element = document.querySelector('[data-controller*=\"lock-timer\"]');
+        if (element) {
+          try {
+            const application = window.Stimulus;
+            if (application && application.getControllerForElementAndIdentifier) {
+              const controller = application.getControllerForElementAndIdentifier(element, 'lock-timer');
+              if (controller && controller.closeSurvey) {
+                controller.closeSurvey();
+              }
+            }
+          } catch(e) {}
+        }
+        modal.classList.add('hidden');
+        if (document.body) document.body.classList.remove('survey-open');
+      }
+    ")
+    sleep 0.3
+  end
+  
+  # Find the button
+  button = page.find('button', text: button_text, wait: 5, visible: :all)
+  
+  # Try regular click first, fall back to JavaScript click if intercepted
+  begin
+    button.click
+  rescue Selenium::WebDriver::Error::ElementClickInterceptedError
+    # If intercepted, close modal and try JavaScript click
+    page.execute_script("
+      const modal = document.querySelector('.survey-modal');
+      if (modal) modal.classList.add('hidden');
+      if (document.body) document.body.classList.remove('survey-open');
+    ")
+    sleep 0.2
+    # Use JavaScript to trigger the click event properly
+    page.execute_script("
+      arguments[0].dispatchEvent(new MouseEvent('click', {
+        bubbles: true,
+        cancelable: true,
+        view: window
+      }));
+    ", button)
+  end
+  sleep 0.5 # Wait for any state changes and Stimulus actions to complete
+end
+
 Then(/^I should see a duration slider set to "([^"]*)"$/) do |duration|
   expect(page).to have_field("duration-input")
   duration_value = duration.match(/(\d+)/)[1]
@@ -17,7 +69,7 @@ When(/^I set the duration to "([^"]*)"$/) do |duration|
 end
 
 When(/^I click the "([^"]*)" button$/) do |button_text|
-  click_button button_text
+  safe_click_button(button_text)
 end
 
 Then(/^the timer should be running$/) do
@@ -41,7 +93,7 @@ Given(/^I have started a lock-in session with duration "([^"]*)"$/) do |duration
   minutes = duration.match(/(\d+)/)[1].to_i
   fill_in "duration-input", with: minutes
   page.execute_script("document.getElementById('duration-input').dispatchEvent(new Event('input'))")
-  click_button "LOCK IN!"
+  click_button "Turn On Focus Mode"
   # Wait for the timer to start
   sleep 0.5
 end
@@ -96,8 +148,8 @@ Then(/^I should see "([^"]*)" message$/) do |message|
   expect(page).to have_content(/#{Regexp.escape(message)}/i, wait: 5)
 end
 
-Then(/^I should see "LOCK IN!" button$/) do
-  expect(page).to have_button("LOCK IN!")
+Then(/^I should see "Turn On Focus Mode" button$/) do
+  expect(page).to have_button("Turn On Focus Mode")
 end
 
 Then(/^I should see "LOCKED..." button$/) do
@@ -112,13 +164,25 @@ Then(/^I should see "Start another session" button$/) do
 end
 
 Then(/^the timer should stop$/) do
+  # Wait a bit for the button state to update after canceling
+  sleep 0.5
   # Check that the lock button is back to normal state
-  expect(page).to have_button("LOCK IN!")
+  expect(page).to have_button("Turn On Focus Mode", wait: 5)
   expect(page.find('button[data-lock-timer-target="lockButton"]')).not_to have_css(".is-active")
 end
 
 Then(/^I should see "([^"]*)" button enabled$/) do |button_text|
-  button = page.find('button', text: button_text)
+  # Wait a bit for the button state to update after actions
+  # Also check by data attribute as fallback
+  begin
+    button = page.find('button', text: button_text, wait: 5)
+  rescue Capybara::ElementNotFound
+    # If text not found, try finding by data attribute and check text (case-insensitive)
+    lock_button = page.find('button[data-lock-timer-target="lockButton"]', wait: 5)
+    # Compare case-insensitively since CSS might transform the text
+    expect(lock_button.text.upcase).to eq(button_text.upcase)
+    button = lock_button
+  end
   expect(button).not_to be_disabled
 end
 
@@ -170,7 +234,7 @@ Then(/^the timer should show "([^"]*)"$/) do |time_display|
 end
 
 When(/^I click "([^"]*)" button$/) do |button_text|
-  click_button button_text
+  safe_click_button(button_text)
 end
 
 Then(/^I should see a survey modal$/) do

@@ -21,7 +21,7 @@ Feature: Session-Based Rating Features
     And I have selected "Main Room" as my study space
     When I wait for the timer to complete
     Then I should see an option to rate my session
-    When I click "How full is the room?" button
+    When I click "Rate a Room's Capacity" button
     And I select "Main Room" from the list
     And I set the rating to "5"
     And I submit the rating

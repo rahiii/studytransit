@@ -52,17 +52,22 @@
 
     <section class="lock-actions">
       <div class="survey-callout" data-lock-timer-target="surveyFeedback"></div>
-      <button class="primary-outline-button"
-              type="button"
-              data-action="click->lock-timer#openSurvey"
-              data-lock-timer-target="surveyButton">
-        How full is the room?
-      </button>
       <button class="primary-button"
               type="button"
               data-action="click->lock-timer#toggleTimer click->lock-timer#openSurvey"
               data-lock-timer-target="lockButton">
-        LOCK IN!
+        Turn On Focus Mode
+      </button>
+      <div class="button-separator">
+        <span class="separator-line"></span>
+        <span class="separator-text">OR</span>
+        <span class="separator-line"></span>
+      </div>
+      <button class="primary-outline-button"
+              type="button"
+              data-action="click->lock-timer#openSurvey"
+              data-lock-timer-target="surveyButton">
+        Rate a Room's Capacity
       </button>
       <button class="muted-button hidden"
               type="button"

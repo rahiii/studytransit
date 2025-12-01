@@ -40,13 +40,13 @@ RSpec.describe "focus_sessions/new", type: :view do
 
   it "renders the LOCK IN button" do
     render
-    expect(rendered).to have_button("LOCK IN!")
+    expect(rendered).to have_button("Turn On Focus Mode")
     expect(rendered).to have_css("button[data-lock-timer-target='lockButton']")
   end
 
   it "renders the survey button" do
     render
-    expect(rendered).to have_button("How full is the room?")
+    expect(rendered).to have_button("Rate a Room's Capacity")
     expect(rendered).to have_css("button[data-lock-timer-target='surveyButton']")
   end
 

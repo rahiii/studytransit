@@ -16,10 +16,10 @@ Feature: Focus Sessions (Lock-In)
   Scenario: Starting a lock-in session
     Given I am on the lock-in page
     Then I should see "Focus Mode"
-    And I should see "LOCK IN!" button
+    And I should see "Turn On Focus Mode" button
     And I should see a duration slider set to "60 minutes"
     When I set the duration to "30 minutes"
-    And I click the "LOCK IN!" button
+    And I click the "Turn On Focus Mode" button
     Then I should see "LOCKED..." button
     And the timer should be running
     And the duration slider should be disabled
@@ -28,7 +28,7 @@ Feature: Focus Sessions (Lock-In)
   Scenario: Starting a lock-in session with custom duration
     Given I am on the lock-in page
     When I set the duration to "90 minutes"
-    And I click the "LOCK IN!" button
+    And I click the "Turn On Focus Mode" button
     Then the timer should show "90:00"
     And the timer should be running
 
@@ -45,7 +45,7 @@ Feature: Focus Sessions (Lock-In)
     And I have started a lock-in session with duration "60 minutes"
     When I click the "Cancel session" button
     Then the timer should stop
-    And I should see "LOCK IN!" button enabled
+    And I should see "Turn On Focus Mode" button enabled
     And the duration slider should be enabled
     And the "Cancel session" button should be hidden
 
@@ -59,7 +59,7 @@ Feature: Focus Sessions (Lock-In)
 
   Scenario: Rating a space during a lock-in session
     Given I am on the lock-in page
-    When I click "How full is the room?" button
+    When I click "Rate a Room's Capacity" button
     Then I should see a survey modal
     And I should see a list of spaces
     When I search for "Main Room"
