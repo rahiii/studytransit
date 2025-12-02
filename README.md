@@ -1,63 +1,72 @@
 # Study Transit
 
-
 ## Team Members
 - Zaryaab Khan (zfk2107)
 - Rahi Mitra (rm381)
 - Noel Negron (nmn2127)
 - Erick Berlanga (eb3515)
 
+## Links for Submission
+
+
+- Heroku deployment: [(Heroku)](https://tranquil-springs-29537-42430299ccf0.herokuapp.com/)
+- GitHub repository: [(Github)](https://github.com/rahiii/studytransit/)
 
 ## Overview
 Study Transit is a Rails web application that helps students find available study spaces at libraries. The application allows users to view libraries and their study spaces, see real-time capacity information, and contribute to crowdsourced ratings of how full each space is.
 
+Navigate the application:
+  - **Home**: View all libraries and their study spaces (accessible via footer home icon)
+  - **Lock In**: Access focus timer and space rating survey (accessible via footer lock icon)
+  - **Library Details**: Click on any library to view its spaces with capacity indicators
+  - **Back Navigation**: Use the back arrow on library detail pages to return to library list
 
-**Iteration 2** focuses on implementing crowdsourced rating reporting and capacity management with real-time updates (via page refresh).
 
 
 ### Core Functionality
 
-
 **Libraries and Spaces**
 - Each Library (e.g., Butler Library) has multiple Spaces (e.g., Main Room, Room 209)
-- Libraries have a name and location
-- Spaces have a name and belong to a library
+- Library list page displays all libraries as clickable cards
+- Library detail page shows all spaces with capacity indicators and ratings
+- Back navigation from library detail to library list
 
 
 **Capacity Management**
-- Users can set and update a space's capacity (1-5 scale)
-- When a capacity is set or updated, it automatically creates a rating entry
+- Users can set and update a space's capacity (1-5 scale) via edit forms
+- When a capacity is set or updated, it automatically creates a rating entry with that value
 - Capacity updates are validated to ensure values are between 1 and 5
+- Validation errors are displayed inline on the library detail page
+- Capacity changes trigger automatic rating creation (initial rating on create, new rating on update)
 
 
 **Crowdsourced Rating System**
-- Users can rate how full a space is (1-5 scale) via the ratings API
+- Users can rate how full a space is (1-5 scale) via the ratings feature 
 - The system tracks ratings with session identifiers to prevent duplicate ratings within the same hour
+- Ratings API returns JSON responses with status, rating ID, action (created/updated), and average rating
+- If a user rates the same space again within an hour, the existing rating is updated rather than creating a duplicate
 - Ratings are aggregated to show average occupancy levels of a space
 
 
 **Real-Time Capacity Display**
 - The application displays average ratings from the past hour
-- If no recent ratings exist, it falls back to showing the average from the same time last week
-- Capacity is visualized using person icons (👤) - the number of icons corresponds to the average rating (rounded)
-- **Note:** "Real-time" updates require users to refresh the page to see the latest capacity information. The capacity system works correctly when the page is refreshed after updates, or when the user goes back to see the views. 
-
-
-**Rating Features**
-- Average rating calculation from the past hour are based on inputted user data
-- When the average is unknown, our system falls back to using data stored from last week's.
-- Timestamp display showing when ratings were last updated
-- Visual indicators showing whether data is from recent ratings or historical fallback
+- If no recent ratings exist, it falls back to showing the average from the same time last week (1-hour window)
+- Capacity is visualized using person icons (👤) - the number of icons corresponds to the average rating (rounded to nearest integer)
+- Rating badges show the average value (e.g., "3.5/5") alongside the visual icons
+- Spaces without ratings show "No occupancy data available" placeholder 
+- Rating badges display "Avg (1hr):" for recent data or "Avg (last week):" for historical fallback
 
 
 **Focus Sessions (Lock In Feature)**
 - Study timer with configurable duration (15-180 minutes in 15-minute increments)
-- Visual progress ring showing timer countdown
-- Survey model to rate the current study space (1-5 scale)
-- Search functionality to find and select study spaces
-- Integration with ratings API to submit space occupancy ratings
-- Session management with start, cancel, and reset functionality
-- Accessible via footer navigation icon
+- Visual progress ring showing timer countdown with animated circular progress indicator
+- Timer displays remaining time in MM:SS format
+- Survey modal to rate the current study space (1-5 scale)
+- Space selection with visual feedback showing selected space
+- Rating slider with live preview of selected rating value (1-5)
+- Timer automatically completes and shows success message when countdown reaches zero
+- "Start another session" button appears after completion
+
 
 
 **Potential Next Integrations for our Demo**
@@ -103,11 +112,6 @@ Study Transit is a Rails web application that helps students find available stud
   ```
 
 
-5. Navigate the application:
-  - **Home**: View all libraries and their study spaces
-  - **Lock In**: Access focus timer and space rating survey (via footer icon)
-
-
 ## Instructions to Test
 
 
@@ -130,81 +134,34 @@ bundle exec cucumber
 Expected result:
 
 
-- Model validation and association tests pass
-- Cucumber features for viewing libraries/spaces and updating capacity pass
+- **RSpec Tests:** 157 examples, 0 failures
+  - Model validation and association tests pass
+  - Request/controller tests pass
+  - View rendering tests pass
+  - Routing tests pass
+  - Test coverage: 95.48% line coverage, 88.89% branch coverage
+- **Cucumber Tests:** 21 scenarios, 170 steps, all passing
+  - Viewing libraries and spaces
+  - Viewing space capacity indicators
+  - Crowdsourced rating reporting
+  - Session-based rating features
+  - Focus sessions (Lock-In) functionality
 
-
-## Progress Status (Iteration 2)
 
 
 ### What's Done
 
+- **RSpec suite (157 examples, 95.48% line / 88.89% branch coverage)**  
+  Models (Library/Space/Rating), requests (Libraries/Spaces/Ratings), FocusSessions controller, views, routing, and helpers.
 
-**RSpec Tests**
-- Model tests implemented and passing:
- - Library model: validation tests for name/location presence, has_many association
- - Space model: validation tests for name presence, capacity range (1-5), belongs_to association, rating methods
- - Rating model: validation tests for value range and presence, belongs_to association
-- Request tests for controllers
-- View tests for library and space views
-- Test suite runs successfully
+- **Cucumber stories (21 scenarios)**  
+  Libraries list, capacity indicators, rating reporting, session-based ratings, and focus sessions (JS-enabled where needed).
 
-
-**Working SaaS Prototype**
-- Rails application with Library, Space, and Rating models
-- Database migrations created and working
-- CRUD operations for libraries and spaces
-- JSON API for ratings creation
-- Model validations working correctly
-- MVC structure with proper separation of concerns
-- Real-time capacity updates (via page refresh)
+- **Working SaaS prototype**  
+  Library/Space/Rating models with CRUD, JSON ratings API, automatic rating creation on capacity changes, real-time capacity indicators with timestamps, focus-session timer with survey, responsive UI + footer nav, and back navigation.
 
 
-**User Stories (Cucumber)**
-- Feature files and step definitions implemented for:
- - Viewing libraries and their spaces
- - Viewing space capacity indicators with person icons
- - Updating a space's capacity with validation
- - Viewing crowdsourced ratings and averages
- - Seeing rating timestamps and historical data indicators
 
-
-**Key Features Implemented**
-- Crowdsourced rating system with session tracking
-- Average rating calculation with historical fallback
-- Capacity management with automatic rating creation
-- Visual capacity indicators (person icons)
-- Real-time capacity display (updates on page refresh)
-- Rating timestamps and data freshness indicators
-- Focus Sessions (Lock In) feature with study timer
-- Interactive survey modal for space rating
-- Search functionality for finding study spaces
-- Responsive UI with footer navigation
-
-
-## Links for Submission
-
-
-- Heroku deployment: [(Heroku)](https://tranquil-springs-29537-42430299ccf0.herokuapp.com/)
-- GitHub repository: [(Github)](https://github.com/rahiii/studytransit/)
-
-
-## Submission Checklist (Iteration 2)
-
-
-- Names and UNIs listed above
-- Run instructions included; test instructions for RSpec and Cucumber included
-- Cucumber user stories for main features present and runnable
-- RSpec tests present and runnable with good coverage
-- Prototype runs locally and passes tests
-- Heroku deployment link provided
-- GitHub repository link provided
-- Crowdsourced rating system implemented
-- Real-time capacity updates working
-- Average rating calculation with historical fallback
-- Capacity management with validation
-- Focus Sessions (Lock In) feature with study timer
-- Interactive space rating survey
 
 
 
