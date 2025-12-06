@@ -5,7 +5,7 @@ RSpec.describe "libraries/index", type: :view do
   let(:library2) { Library.create!(name: "Avery Library", location: "Columbia University") }
 
   before(:each) do
-    assign(:libraries, [library1, library2])
+    assign(:libraries, [ library1, library2 ])
   end
 
   it "renders the app title" do

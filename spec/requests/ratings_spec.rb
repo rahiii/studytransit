@@ -99,9 +99,9 @@ RSpec.describe "/ratings", type: :request do
 
       it "stores session identifier with the rating" do
         allow_any_instance_of(RatingsController).to receive(:get_or_create_session_identifier).and_return(session_identifier)
-        
+
         post ratings_url, params: { space_id: space.id, value: 5 }, as: :json
-        
+
         rating = Rating.last
         expect(rating.session_identifier).to eq(session_identifier)
       end
@@ -176,7 +176,7 @@ RSpec.describe "/ratings", type: :request do
       it "persists cookie-based session identifier across requests" do
         # Use actual cookies to test persistence
         allow_any_instance_of(RatingsController).to receive(:session).and_return(double(id: nil))
-        
+
         # First request - creates cookie
         post ratings_url, params: { space_id: space.id, value: 4 }, as: :json
         first_session_id = Rating.last.session_identifier

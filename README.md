@@ -69,13 +69,7 @@ Navigate the application:
 
 
 
-**Potential Next Integrations for our Demo**
-- Adding an authentication feature. By allowing users to authenticate, we plan to expand the Lock-In feature to include “Streaks.”
-- The Streak incentive will further reinforce our crowdsourcing, as the Streaks will have users utilizing our app more frequently. 
-
-
-
-
+**Note:** We decided not to add authentication as we wanted to keep this app anonymous, allowing users to contribute ratings and use the service without requiring account creation.
 
 
 ## Instructions to Run

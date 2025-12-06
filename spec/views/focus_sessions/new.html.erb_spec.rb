@@ -6,7 +6,7 @@ RSpec.describe "focus_sessions/new", type: :view do
   let!(:space2) { Space.create!(name: "Quiet Room", capacity: 2, library: library) }
 
   before(:each) do
-    assign(:spaces, [space1, space2])
+    assign(:spaces, [ space1, space2 ])
   end
 
   it "sets the page title to Lock In" do
@@ -107,4 +107,3 @@ RSpec.describe "focus_sessions/new", type: :view do
     end
   end
 end
-

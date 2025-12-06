@@ -46,10 +46,10 @@ end
 Then(/^"([^"]*)" should show a higher average rating than "([^"]*)"$/) do |space1_name, space2_name|
   space1 = Space.find_by!(name: space1_name)
   space2 = Space.find_by!(name: space2_name)
-  
+
   rating1 = space1.average_rating_last_hour || 0
   rating2 = space2.average_rating_last_hour || 0
-  
+
   expect(rating1).to be > rating2
 end
 
@@ -58,17 +58,17 @@ Then(/^"([^"]*)" should appear more favorably than "([^"]*)"$/) do |space1_name,
   # For now, we'll verify the ratings are correct
   space1 = Space.find_by!(name: space1_name)
   space2 = Space.find_by!(name: space2_name)
-  
+
   rating1 = space1.average_rating_last_hour || 0
   rating2 = space2.average_rating_last_hour || 0
-  
+
   expect(rating1).to be >= rating2
 end
 
 When(/^I complete the session and rate "([^"]*)" with rating "([^"]*)"$/) do |space_name, rating_value|
   space = Space.find_by!(name: space_name)
   session_id = get_or_create_test_session_id
-  
+
   # Simulate completing the session and rating
   space.ratings.create!(
     value: rating_value.to_i,
@@ -115,7 +115,7 @@ end
 When(/^I try to rate "([^"]*)" again with rating "([^"]*)" within the same hour$/) do |space_name, rating_value|
   space = Space.find_by!(name: space_name)
   session_id = get_or_create_test_session_id
-  
+
   # Find existing rating from the last hour
   one_hour_ago = 1.hour.ago
   existing_rating = space.ratings
@@ -123,7 +123,7 @@ When(/^I try to rate "([^"]*)" again with rating "([^"]*)" within the same hour$
                           .where("created_at >= ?", one_hour_ago)
                           .order(created_at: :desc)
                           .first
-  
+
   if existing_rating
     existing_rating.update!(value: rating_value.to_i)
   else
@@ -139,13 +139,13 @@ Then(/^the existing rating should be updated to "([^"]*)"$/) do |rating_value|
   space = Space.find_by!(name: "Main Room")
   session_id = get_or_create_test_session_id
   one_hour_ago = 1.hour.ago
-  
+
   rating = space.ratings
                   .where(session_identifier: session_id)
                   .where("created_at >= ?", one_hour_ago)
                   .order(created_at: :desc)
                   .first
-  
+
   expect(rating.value).to eq(rating_value.to_i)
 end
 
@@ -153,12 +153,12 @@ Then(/^only one rating should exist for this session$/) do
   space = Space.find_by!(name: "Main Room")
   session_id = get_or_create_test_session_id
   one_hour_ago = 1.hour.ago
-  
+
   ratings_count = space.ratings
                         .where(session_identifier: session_id)
                         .where("created_at >= ?", one_hour_ago)
                         .count
-  
+
   expect(ratings_count).to eq(1)
 end
 
@@ -232,4 +232,3 @@ end
 def get_or_create_test_session_id
   @test_session_id ||= "test_session_#{SecureRandom.hex(8)}"
 end
-

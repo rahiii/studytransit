@@ -27,10 +27,10 @@ def safe_click_button(button_text)
     ")
     sleep 0.3
   end
-  
+
   # Find the button
   button = page.find('button', text: button_text, wait: 5, visible: :all)
-  
+
   # Try regular click first, fall back to JavaScript click if intercepted
   begin
     button.click
@@ -105,17 +105,17 @@ When(/^I wait for the timer to complete$/) do
     (function() {
       const element = document.querySelector('[data-controller*=\"lock-timer\"]');
       if (!element) return;
-      
+
       // Try multiple ways to access the Stimulus controller
       let controller = null;
-      
+
       // Method 1: Via Stimulus application
       if (window.Stimulus && typeof window.Stimulus.getControllerForElementAndIdentifier === 'function') {
         try {
           controller = window.Stimulus.getControllerForElementAndIdentifier(element, 'lock-timer');
         } catch(e) {}
       }
-      
+
       // Method 2: Direct property access (Stimulus 3+)
       if (!controller && element.dataset && element.__stimulus) {
         const identifier = 'lock-timer';
@@ -125,7 +125,7 @@ When(/^I wait for the timer to complete$/) do
           controller = controllers && controllers.find(c => c.identifier === identifier);
         }
       }
-      
+
       // Method 3: Set remainingSeconds directly via closure or property
       // We can set it to 0 and the next tick will finish
       if (controller) {
@@ -283,4 +283,3 @@ end
 Then(/^I should see a success message for the session$/) do
   expect(page).to have_content(/success|complete|Nice work/i, wait: 5)
 end
-

@@ -17,7 +17,7 @@ RSpec.describe FocusSessionsController, type: :controller do
       get :new
       expect(assigns(:spaces)).to be_present
       expect(assigns(:spaces).count).to eq(3)
-      
+
       # Should be ordered by library name, then space name
       spaces = assigns(:spaces).to_a
       expect(spaces[0].library.name).to eq("Avery Library")
@@ -56,4 +56,3 @@ RSpec.describe FocusSessionsController, type: :controller do
     end
   end
 end
-
